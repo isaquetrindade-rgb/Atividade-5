@@ -58,6 +58,19 @@ public class ContatoDAO {
 
         return lista;
 
-        
+
     }
+    public void excluir(long id) {
+        SQLiteDatabase db = dbHelper.getWritableDatabase();
+        try {
+            db.delete(
+                    AppDatabaseHelper.TABLE_CONTATOS,
+                    AppDatabaseHelper.COL_ID + " = ?",
+                    new String[]{String.valueOf(id)}
+            );
+        } finally {
+            db.close();
+        }
+    }
+
 }
